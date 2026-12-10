@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignBridge | Sign Language to Text</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">✋</span><div><strong>SignBridge</strong><small>Sign Language to Text Converter</small></div></div>
+    <span class="status" id="status">● Ready to start</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">REAL-TIME HAND GESTURE RECOGNITION</p>
+      <h1>Turn hand signs into <span>words.</span></h1>
+      <p>Use your webcam to collect sign examples, recognise gestures and build text one sign at a time.</p>
+    </section>
+
+    <section class="controls card">
+      <div class="field">
+        <label for="language">Sign language dataset</label>
+        <select id="language"><option value="ISL">Indian Sign Language (ISL)</option><option value="ASL">American Sign Language (ASL)</option></select>
+      </div>
+      <div class="field">
+        <label for="labelInput">Sign label to learn</label>
+        <input id="labelInput" maxlength="24" placeholder="Example: A, HELLO, YES">
+      </div>
+      <button id="startBtn" class="primary">Start camera</button>
+      <button id="stopBtn" class="secondary" disabled>Stop camera</button>
+    </section>
+
+    <section class="workspace">
+      <article class="card camera-card">
+        <div class="section-heading"><div><h2>Camera & hand tracking</h2><p>Show one hand or both hands clearly in the frame.</p></div><span class="live-pill" id="cameraState">CAMERA OFF</span></div>
+        <div class="video-wrap">
+          <div class="hands-badge" id="handsStatus">0 HANDS</div>
+          <video id="video" autoplay playsinline muted></video>
+          <canvas id="overlay"></canvas>
+          <div class="camera-placeholder" id="placeholder"><span>✋</span><strong>Your camera preview appears here</strong><small>Allow camera permission when prompted.</small></div>
+        </div>
+        <div class="camera-actions">
+          <button id="recordBtn" class="primary" disabled>＋ Record 30 training samples</button>
+          <span id="recordInfo" class="muted">Add a label, start the camera, then record examples.</span>
+        </div>
+        <div class="progress-track"><div id="progress" class="progress"></div></div>
+      </article>
+
+      <article class="card result-card">
+        <div class="section-heading"><div><h2>Recognised sign</h2><p>Live prediction from your trained examples.</p></div><span class="spark">✦ AI</span></div>
+        <div class="prediction" id="prediction">—</div>
+        <div class="confidence-row"><span>Match confidence</span><strong id="confidence">0%</strong></div>
+        <div class="confidence-track"><div id="confidenceBar"></div></div>
+        <button id="addWordBtn" class="primary full" disabled>Add letter to word</button>
+        <div class="divider"></div>
+        <div class="section-heading"><div><h2>Converted text</h2><p>Add letters one by one. Use Add space between words.</p></div></div>
+        <div id="output" class="output" aria-live="polite">Your recognised signs will appear here…</div>
+        <div class="button-row">
+          <button id="speakBtn" class="secondary" disabled>🔊 Speak</button>
+          <button id="spaceBtn" class="secondary" disabled>Finish word / Add space</button>
+          <button id="clearBtn" class="danger">Clear text</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="card dataset-card">
+      <div class="section-heading"><div><h2>Your training dataset</h2><p>Your one-hand and two-hand training examples are saved in this browser.</p></div><button id="resetBtn" class="danger">Reset this language</button></div>
+      <div id="datasetList" class="dataset-list"><p class="muted">No training examples yet. Add a label and record samples.</p></div>
+      <p class="note"><strong>Training tip:</strong> Record each sign from slightly different angles and distances. Start with 5–10 signs, and collect 30 or more samples per sign. Use one hand or both hands while recording. Train each sign in the same hand configuration you plan to use for recognition. The dataset is saved in this browser's local storage.</p>
+    </section>
+
+    <section class="how card">
+      <h2>How to use SignBridge</h2>
+      <ol>
+        <li>Select ISL or ASL.</li><li>Type a label, such as A or HELLO.</li>
+        <li>Start the camera and show one hand or both hands.</li><li>Click Record 30 training samples and keep the chosen hand configuration visible.</li>
+        <li>Repeat for other signs. Then show a sign again to see the live prediction.</li>
+        <li>Click Add letter to word to build a sentence.</li>
+      </ol>
+      <p class="note">This is a basic educational prototype using a nearest-neighbour landmark classifier, not a certified sign-language translator. It recognises only the labels and examples you train. Static hand shapes are easier; motion-based signs and full sentence grammar need a more advanced model.</p>
+    </section>
+  </main>
+  <footer>SignBridge · Educational prototype · Runs locally in your browser</footer>
+</body>
+</html>
