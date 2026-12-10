@@ -100,3 +100,12 @@ Training examples use a combined 126-value feature vector (21 landmarks × 3 coo
 ## Spell words letter by letter
 
 Train each alphabet label separately (A, B, C, ...). During recognition, show one letter sign, wait for the prediction, and click **Add letter to word**. Letters are concatenated without spaces, so H + E + L + L + O becomes `HELLO`. Click **Finish word / Add space** between words, then continue spelling the next word. Click **Speak** to read the assembled text aloud.
+
+
+## Project Team
+
+| Name | Student ID |
+|---|---|
+| Hitesh M | 2023BIFT07AED041 |
+| Tushar Ponanna CL | 2023BIFT07AED024 |
+| Sindhu Sharma | 2023BIFT07AED051 |
