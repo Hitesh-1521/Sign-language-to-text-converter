@@ -1,111 +1,110 @@
-# SignBridge – Sign Language to Text Converter
+# SignBridge – Indian Sign Language to Text Converter
 
-A basic browser-based college project using HTML, CSS, JavaScript and MediaPipe Hand Landmarker.
+**SignBridge** is a browser-based application that recognises trained Indian Sign Language (ISL) hand gestures and converts them into text. The project aims to make communication easier between sign-language users and people who may not understand sign language.
 
-## Requirements
-- Windows/macOS/Linux laptop
-- Google Chrome or Microsoft Edge
-- Working webcam
-- Internet connection (MediaPipe libraries and hand model load from CDNs)
+## 🌐 Live Website
 
-## Run on Windows
-1. Extract `SignBridge.zip`.
-2. Open the extracted `signbridge_project` folder.
-3. Open Command Prompt in that folder.
-4. Run:
+**Visit SignBridge:**
+[https://hitesh-1521.github.io/Sign-language-to-text-converter/](https://hitesh-1521.github.io/Sign-language-to-text-converter/)
 
-   ```bash
-   py -m http.server 8000
-   ```
+## 👥 Project Team    &#x20;
 
-   If `py` is unavailable, try `python -m http.server 8000`.
-5. Open `http://localhost:8000` in Chrome.
-6. Click **Start camera** and allow camera permission.
-
-## Run on macOS/Linux
-Open Terminal in the project folder and run:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then open `http://localhost:8000`.
-
-## How to train it
-1. Select ISL or ASL.
-2. Enter a label (for example `A`, `B`, `HELLO`, `YES`).
-3. Make that sign in front of the camera.
-4. Click **Record 30 training samples** and hold the sign steady until recording finishes.
-5. Repeat for every sign you want to recognise.
-6. Show a trained sign again. When a match appears, click **Add recognised sign to text**.
-
-Train each language separately. Training data is stored in browser local storage and stays on that browser/device.
-
-## Important limitations
-- This starter project does not include a pre-trained ISL or ASL alphabet dataset. You must record examples for the labels you want to recognise.
-- The classifier is a simple nearest-neighbour method over normalised 21-point hand landmarks. It is intended for a classroom prototype, not reliable translation.
-- It works best with static hand shapes. Signs that depend on movement, facial expression, two hands, or sign-language grammar need a more advanced model and dataset.
-- ASL fingerspelling has some movement-based letters; this basic static model may not recognise them correctly.
-- For a stronger final-year version, collect a labelled dataset from reliable ISL/ASL sources with permission, split it into training/testing sets, and evaluate accuracy.
-
-## Project structure
-- `index.html` – website layout
-- `style.css` – styling
-- `app.js` – webcam, MediaPipe, data collection, classification and speech
-- `README.md` – setup guide
-
-
-## Pre-built datasets (no manual sample recording)
-
-This project now includes dataset download and training scripts.
-
-### Download datasets on Windows
-Open PowerShell in the project root and run:
-
-```powershell
-Set-ExecutionPolicy -Scope Process Bypass
-.\scripts\download_datasets.ps1
-```
-
-- ISL: downloads the 12,700-image, 26-class alphabet archive from the Apache-2.0 GitHub repository.
-- ASL: requires Kaggle CLI credentials. Install with `py -m pip install kaggle`, create an API token at https://www.kaggle.com/settings, save `kaggle.json` in `%USERPROFILE%\\.kaggle\\kaggle.json`, then rerun the script.
-
-Dataset details and attribution: `datasets/DATASET_SOURCES.md`.
-
-### Train separate image classifiers
-Install TensorFlow:
-
-```bash
-py -m pip install tensorflow
-```
-
-Then run:
-
-```bash
-py scripts/train_models.py
-```
-
-Models and class-label JSON files are written to `models/`.
-
-**Important integration note:** the existing website still uses its original MediaPipe landmark-example classifier. These scripts download and train image classifiers, but the trained Keras models are not yet connected to the browser webcam page. A model-serving/export integration is needed before the website can use these image models for live recognition. This package therefore removes the need to collect a dataset manually, but it does not yet claim automatic pre-trained recognition in the live website.
-
-
-## Two-hand tracking update
-
-The browser hand tracker is configured to detect up to **two hands**. Both hands must be visible to record samples or make a prediction. The overlay draws landmarks for one hand or both hands, and the camera badge shows `0 / 2`, `1 / 2`, or `2 / 2 HANDS`.
-
-Training examples use a combined 126-value feature vector (21 landmarks × 3 coordinates × 2 hands), ordered by screen position. The app uses a new browser storage key (`signbridge-db-v2`) so older single-hand samples are not mixed with the new one-hand or two-hand feature format. Record your signs again after installing this update.
-
-
-## Spell words letter by letter
-
-Train each alphabet label separately (A, B, C, ...). During recognition, show one letter sign, wait for the prediction, and click **Add letter to word**. Letters are concatenated without spaces, so H + E + L + L + O becomes `HELLO`. Click **Finish word / Add space** between words, then continue spelling the next word. Click **Speak** to read the assembled text aloud.
-
-
-## Project Team
-
-| Name | Student ID |
-|---|---|
-| Hitesh M | 2023BIFT07AED041 |
+| Name              | Student ID       |
+| ----------------- | ---------------- |
+| Hitesh M          | 2023BIFT07AED041 |
 | Tushar Ponanna CL | 2023BIFT07AED024 |
-| Sindhu Sharma | 2023BIFT07AED051 |
+| Sindhu Sharma     | 2023BIFT07AED051 |
+
+## 🎯 Project Objectives
+
+- Recognise trained hand gestures using a webcam.
+- Support both one-hand and two-hand gesture input.
+- Convert recognised gestures into alphabet letters.
+- Combine individual letters to form words.
+- Provide speech output for generated text.
+- Develop an accessible, browser-based application.
+
+## 🛠️ Technologies Used
+
+| Technology                | Purpose                                    |
+| ------------------------- | ------------------------------------------ |
+| HTML                      | Website structure                          |
+| CSS                       | User interface and styling                 |
+| JavaScript                | Application logic and recognition          |
+| MediaPipe Hand Landmarker | Hand detection and landmark extraction     |
+| Webcam API                | Capturing hand gestures                    |
+| Browser Local Storage     | Saving manually collected training samples |
+| Git and GitHub            | Version control and code hosting           |
+| GitHub Pages              | Website deployment                         |
+
+## ⚙️ How It Works
+
+1. The user opens the website and grants webcam access.
+2. MediaPipe detects the hand and identifies 21 landmarks per hand.
+3. The application extracts the X, Y and Z coordinates of the detected landmarks.
+4. The user manually records training samples for each sign using the webcam.
+5. The collected samples are stored in the browser's Local Storage.
+6. The recognition system compares new gestures with stored samples using a nearest-neighbour classification approach.
+7. The predicted letter is displayed on the screen.
+8. Individual letters can be added to form words, and the generated text can be spoken aloud.
+
+## 📊 Dataset and Training
+
+**This project does not use Kaggle, downloaded datasets, or any other external training dataset.**
+
+All training samples are collected manually by the project team through the webcam using the application's built-in training functionality.
+
+- Approximately 30 samples are recorded for each sign.
+- The user provides the corresponding alphabet label.
+- Hand landmark coordinates are extracted and saved as training samples.
+- Training data is stored locally in the browser using Local Storage.
+
+This approach allows users to collect their own training examples.
+
+## 🧠 Recognition Approach
+
+The project uses a nearest-neighbour classification approach with distance comparison and weighted voting.
+
+The system compares the numerical hand landmark features of a new gesture against previously collected training samples and predicts the closest matching label.
+
+## 🚀 Features
+
+- Real-time webcam-based hand detection.
+- One-hand and two-hand gesture support.
+- Manual training of alphabet signs.
+- Landmark-based gesture recognition.
+- Letter-by-letter word formation.
+- Space insertion between words.
+- Text-to-speech functionality.
+- Browser-based training data storage.
+
+## ⚠️ Limitations
+
+- Recognition depends on manually collected training samples.
+- Lighting and webcam quality can affect detection.
+- The current implementation focuses on trained static gestures.
+- Training data is stored separately in each browser.
+- It does not currently provide complete sentence-level sign-language translation.
+
+## 🔮 Future Enhancements
+
+- Recognition of dynamic hand gestures.
+- Improved recognition accuracy through expanded training samples.
+- Sentence-level ISL translation.
+- Improved user interface and accessibility.
+- Mobile application support.
+
+## 📌 Conclusion
+
+SignBridge demonstrates how computer vision and web technologies can be used to recognise trained hand gestures and convert them into text. By using MediaPipe for hand landmark detection and a nearest-neighbour recognition approach, the application provides a simple browser-based prototype for gesture-to-text communication.
+
+The project can be further enhanced to support more signs, dynamic gestures and complete sign-language translation.
+
+## 👨‍💻 Project Repository
+
+GitHub Repository:
+[https://github.com/Tushar700/Sign-language-to-text-converter](https://github.com/Tushar700/Sign-language-to-text-converter)
+
+Live Website:
+[https://hitesh-1521.github.io/Sign-language-to-text-converter/](https://hitesh-1521.github.io/Sign-language-to-text-converter/)
+
